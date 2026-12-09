@@ -31,8 +31,8 @@ MID_H = 24        # mid EMA span (alignment)
 SLOW_H = 72       # slow EMA span (exit reference and slope)
 SLOPE_H = 12      # slow-EMA slope lookback for the strong tier
 MOM48_MIN = 0.005 # strong tier: 48h momentum must exceed +0.5%
-TIER_B_MOM = 0.005 # moderate tier: 24h momentum must exceed +0.5%
-CAP = 0.6         # per-asset weight cap (strong tier, after pyramiding)
+TIER_B_MOM = 0.01 # moderate tier: 24h momentum must exceed +1%
+CAP = 0.5         # per-asset weight cap (strong tier, after pyramiding)
 INIT_W = 0.4      # strong-tier starting weight
 TIER_B_W = 0.2    # moderate-tier weight
 PYR = 0.2         # pyramid add on a new 24h high
@@ -245,7 +245,7 @@ class Bot:
                 and self.step >= QUAL_STEP
                 and all(s.qty == 0 for s in self.assets.values())):
             best = max(sorted(self.assets), key=lambda x: self.mom(self.assets[x], 24))
-            if name == best and self.mom(st, 24) > QUAL_MOM:
+            if name == best and (self.mom(st, 24) > QUAL_MOM or self.step >= QUAL_HARD):
                 self.qual_done = True
                 self.pending.append((name, "buy", self.equity() * 20 // 100, t))
                 return {"action": "buy", "pct": 20}

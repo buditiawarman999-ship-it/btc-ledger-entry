@@ -7,4 +7,4 @@ Entry for the make.fun bounty "BTC Ledger: Trade 14 Assets, Keep the Most BTC": 
 - `main.py` — the bot (Python 3.13, standard library only). It reads one candle JSON per line on stdin and answers one decision per line, mirroring the ledger's exact integer accounting.
 - `STRATEGY.md` — how the bot decides: two-tier hourly trend entries gated by 48-hour momentum, pyramiding on new highs, ATR trailing stops, and a portfolio drawdown brake.
 
-On the practice window the bot scores 1.0287 (final 1.0451 BTC, worst drawdown 1.57%, 11 trades).
+On the practice window the bot scores 1.0340 (final 1.0505 BTC, worst drawdown 1.57%, 9 trades).

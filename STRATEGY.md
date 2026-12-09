@@ -27,7 +27,7 @@ Two entry tiers, checked hourly:
 ## Sizing
 
 - Strong tier: start at 40% of total holdings, then pyramid +20% on each new
-  24-hour high, up to a 60% per-asset cap.
+  24-hour high, up to a 50% per-asset cap.
 - Moderate tier: 20%.
 - Combined exposure is capped at 100% (scaled down proportionally).
 - Orders are rounded to whole 20% steps of total holdings, matching the
@@ -67,9 +67,9 @@ plateau robustness rather than peak fit: neighbouring values of every
 parameter score within a few tenths of a percent. The strategy was also run
 on block-bootstrapped windows (joint 6-hour blocks across the three assets),
 on drift-removed windows, and on drift-inverted (downtrend) windows. On the
-practice window it scores 1.0287 (final 1.0451 BTC, worst drawdown 1.57%,
-11 trades), against 1.0689 for buy-and-hold ETH, 0.6209 for the kit's
+practice window it scores 1.0340 (final 1.0505 BTC, worst drawdown 1.57%,
+9 trades), against 1.0689 for buy-and-hold ETH, 0.6209 for the kit's
 momentum baseline, and 1.0000 for never trading. On drift-removed resamples
-its median score is 0.971 and on inverted (falling) resamples 0.983, where
+its median score is 0.971 and on inverted (falling) resamples 0.981, where
 buy-and-hold ETH medians are 0.933 and 0.840: the drawdown controls earn
 their keep exactly in the regimes where holding loses.
